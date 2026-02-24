@@ -92,51 +92,89 @@ const Navbar = () => {
 const Hero = () => {
   return (
     <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-orange-50 via-white to-white"></div>
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-orange-100 via-white to-white"></div>
       
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      {/* Animated background elements */}
+      <motion.div 
+        animate={{ 
+          y: [0, -20, 0],
+          rotate: [0, 5, 0]
+        }}
+        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute top-40 left-10 w-32 h-32 bg-orange-400/10 rounded-full blur-2xl"
+      />
+      <motion.div 
+        animate={{ 
+          y: [0, 30, 0],
+          rotate: [0, -5, 0]
+        }}
+        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute bottom-20 right-10 w-48 h-48 bg-indigo-400/10 rounded-full blur-2xl"
+      />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 text-orange-700 text-sm font-semibold mb-6 border border-orange-100">
-            <span className="flex h-2 w-2 rounded-full bg-orange-600"></span>
+          <motion.span 
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.2, duration: 0.5 }}
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-50 text-orange-700 text-sm font-semibold mb-8 border border-orange-200 shadow-sm"
+          >
+            <span className="flex h-2.5 w-2.5 rounded-full bg-orange-600 animate-pulse"></span>
             Partenaire Intégrateur Odoo
-          </span>
+          </motion.span>
           
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight max-w-4xl mx-auto leading-tight">
-            Centralisez toute votre gestion d'entreprise sur une <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-amber-500">interface unique et évolutive.</span>
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-slate-900 tracking-tight max-w-5xl mx-auto leading-[1.1]">
+            Centralisez toute votre gestion d'entreprise sur une <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-600 via-amber-500 to-orange-600 bg-300% animate-gradient">interface unique et évolutive.</span>
           </h1>
           
-          <p className="mt-6 text-lg md:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
+          <motion.p 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.4, duration: 0.8 }}
+            className="mt-8 text-xl md:text-2xl text-slate-600 max-w-3xl mx-auto leading-relaxed"
+          >
             Expertise Odoo sur-mesure : de l'analyse de vos besoins au déploiement de vos modules critiques. Ne subissez plus vos outils, maîtrisez-les.
-          </p>
+          </motion.p>
           
-          <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <a href="#estimation" className="w-full sm:w-auto px-8 py-4 bg-orange-600 text-white rounded-full font-semibold text-lg hover:bg-orange-700 transition-all shadow-lg shadow-orange-200 flex items-center justify-center gap-2 group">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.6, duration: 0.5 }}
+            className="mt-12 flex flex-col sm:flex-row gap-4 justify-center items-center"
+          >
+            <a href="#estimation" className="w-full sm:w-auto px-8 py-4 bg-orange-600 text-white rounded-full font-bold text-lg hover:bg-orange-700 transition-all shadow-xl shadow-orange-600/30 hover:shadow-orange-600/50 hover:-translate-y-1 flex items-center justify-center gap-2 group">
               Demander une démo gratuite
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
             </a>
-            <a href="#estimation" className="w-full sm:w-auto px-8 py-4 bg-white text-slate-700 border border-slate-200 rounded-full font-semibold text-lg hover:bg-slate-50 hover:border-slate-300 transition-all flex items-center justify-center gap-2">
+            <a href="#estimation" className="w-full sm:w-auto px-8 py-4 bg-white text-slate-700 border-2 border-slate-200 rounded-full font-bold text-lg hover:bg-slate-50 hover:border-slate-300 transition-all flex items-center justify-center gap-2 hover:-translate-y-1">
               Évaluer mon projet
             </a>
-          </div>
+          </motion.div>
           
-          <div className="mt-12 flex items-center justify-center gap-6 text-sm text-slate-500 font-medium">
-            <div className="flex items-center gap-2">
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.8, duration: 0.5 }}
+            className="mt-16 flex flex-wrap items-center justify-center gap-8 text-sm text-slate-500 font-medium"
+          >
+            <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm border border-slate-100">
               <CheckCircle2 className="w-5 h-5 text-emerald-500" />
               Implémentation Agile
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm border border-slate-100">
               <CheckCircle2 className="w-5 h-5 text-emerald-500" />
               Sans engagement
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm border border-slate-100">
               <CheckCircle2 className="w-5 h-5 text-emerald-500" />
               Support réactif
             </div>
-          </div>
+          </motion.div>
         </motion.div>
       </div>
     </section>
@@ -165,7 +203,13 @@ const ComplianceAlert = () => {
           </div>
           
           <div className="flex-shrink-0 flex flex-col gap-4 w-full lg:w-auto">
-            <div className="bg-slate-800/80 border border-slate-600 p-5 rounded-2xl flex items-center gap-5 shadow-lg">
+            <motion.div 
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className="bg-slate-800/80 border border-slate-600 p-5 rounded-2xl flex items-center gap-5 shadow-lg hover:bg-slate-800 transition-colors"
+            >
               <div className="w-14 h-14 bg-orange-500/20 rounded-xl flex items-center justify-center shrink-0">
                 <FileText className="w-7 h-7 text-orange-400" />
               </div>
@@ -174,9 +218,15 @@ const ComplianceAlert = () => {
                 <div className="text-slate-400">Conforme PDP / PPF 2026</div>
               </div>
               <CheckCircle2 className="w-6 h-6 text-emerald-500 ml-auto" />
-            </div>
+            </motion.div>
             
-            <div className="bg-slate-800/80 border border-slate-600 p-5 rounded-2xl flex items-center gap-5 shadow-lg">
+            <motion.div 
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.4 }}
+              className="bg-slate-800/80 border border-slate-600 p-5 rounded-2xl flex items-center gap-5 shadow-lg hover:bg-slate-800 transition-colors"
+            >
               <div className="w-14 h-14 bg-orange-500/20 rounded-xl flex items-center justify-center shrink-0">
                 <Store className="w-7 h-7 text-orange-400" />
               </div>
@@ -185,7 +235,7 @@ const ComplianceAlert = () => {
                 <div className="text-slate-400">Point de vente sécurisé</div>
               </div>
               <CheckCircle2 className="w-6 h-6 text-emerald-500 ml-auto" />
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>
@@ -227,13 +277,14 @@ const PainPoints = () => {
           {points.map((point, index) => (
             <motion.div 
               key={index}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="bg-white rounded-2xl p-8 shadow-sm border border-slate-100 relative overflow-hidden group"
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ delay: index * 0.2, duration: 0.5 }}
+              whileHover={{ y: -10 }}
+              className="bg-white rounded-2xl p-8 shadow-lg shadow-slate-200/40 border border-slate-100 relative overflow-hidden group"
             >
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-rose-400 to-rose-500 group-hover:from-emerald-400 group-hover:to-emerald-500 transition-colors duration-500"></div>
+              <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-rose-400 to-rose-500 group-hover:from-emerald-400 group-hover:to-emerald-500 transition-colors duration-500"></div>
               
               <div className="mb-8">
                 <div className="flex items-center gap-3 mb-3">
@@ -308,17 +359,18 @@ const Expertise = () => {
           {steps.map((step, index) => (
             <motion.div 
               key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="bg-white rounded-2xl p-8 shadow-sm border border-slate-100 relative overflow-hidden group hover:shadow-xl hover:shadow-slate-200/50 transition-all"
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ delay: index * 0.15, type: "spring", stiffness: 100 }}
+              whileHover={{ scale: 1.03 }}
+              className="bg-white rounded-2xl p-8 shadow-lg shadow-slate-200/40 border border-slate-100 relative overflow-hidden group transition-all"
             >
               <div className="flex items-center gap-4 mb-6">
-                <div className={`w-14 h-14 rounded-xl ${step.bg} flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform`}>
+                <div className={`w-16 h-16 rounded-2xl ${step.bg} flex items-center justify-center shrink-0 group-hover:rotate-12 transition-transform duration-300 shadow-inner`}>
                   {step.icon}
                 </div>
-                <div className="text-4xl font-extrabold text-slate-100 group-hover:text-orange-50 transition-colors">
+                <div className="text-5xl font-black text-slate-50 group-hover:text-orange-100 transition-colors duration-300">
                   0{index + 1}
                 </div>
               </div>
@@ -374,16 +426,17 @@ const Modules = () => {
           {allModules.map((mod, index) => (
             <motion.div 
               key={index}
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.02 }}
-              className="p-4 rounded-2xl bg-slate-50 hover:bg-white hover:shadow-xl hover:shadow-slate-200/50 transition-all border border-transparent hover:border-slate-100 group cursor-pointer flex flex-col items-center text-center"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-20px" }}
+              transition={{ delay: index * 0.05 }}
+              whileHover={{ y: -5, scale: 1.05 }}
+              className="p-4 rounded-2xl bg-white shadow-sm hover:shadow-xl hover:shadow-slate-200/50 transition-all border border-slate-100 group cursor-pointer flex flex-col items-center text-center"
             >
-              <div className={`w-12 h-12 rounded-xl ${mod.bg} flex items-center justify-center mb-3 group-hover:scale-110 transition-transform`}>
+              <div className={`w-14 h-14 rounded-2xl ${mod.bg} flex items-center justify-center mb-4 group-hover:rotate-6 transition-transform duration-300`}>
                 {mod.icon}
               </div>
-              <h3 className="text-sm font-semibold text-slate-900">{mod.name}</h3>
+              <h3 className="text-sm font-bold text-slate-700 group-hover:text-slate-900 transition-colors">{mod.name}</h3>
             </motion.div>
           ))}
         </div>
@@ -407,43 +460,49 @@ const SocialProof = () => {
 
         <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
           <motion.div 
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, x: -50, rotate: -2 }}
+            whileInView={{ opacity: 1, x: 0, rotate: 0 }}
             viewport={{ once: true }}
-            className="bg-slate-800/50 p-8 rounded-2xl border border-slate-700 backdrop-blur-sm"
+            transition={{ type: "spring", stiffness: 100 }}
+            whileHover={{ scale: 1.02 }}
+            className="bg-slate-800/80 p-8 rounded-3xl border border-slate-700 backdrop-blur-sm shadow-2xl relative"
           >
-            <div className="flex gap-1 mb-6">
+            <div className="absolute -top-4 -left-4 w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center text-white font-serif text-3xl font-bold shadow-lg">"</div>
+            <div className="flex gap-1 mb-6 mt-2">
               {[...Array(5)].map((_, i) => <Star key={i} className="w-5 h-5 fill-amber-400 text-amber-400" />)}
             </div>
-            <p className="text-xl font-medium leading-relaxed mb-8">"L'implémentation a été d'une fluidité remarquable. Nous avons constaté un <span className="text-emerald-400 font-semibold">gain de temps de 20% sur notre facturation</span> dès le premier mois d'utilisation."</p>
+            <p className="text-xl font-medium leading-relaxed mb-8">"L'implémentation a été d'une fluidité remarquable. Nous avons constaté un <span className="text-emerald-400 font-bold">gain de temps de 20% sur notre facturation</span> dès le premier mois d'utilisation."</p>
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-slate-700 rounded-full flex items-center justify-center font-bold text-lg">
+              <div className="w-14 h-14 bg-gradient-to-br from-slate-600 to-slate-700 rounded-full flex items-center justify-center font-bold text-xl shadow-inner border border-slate-500">
                 M
               </div>
               <div>
-                <div className="font-semibold">Marc Dubois</div>
-                <div className="text-slate-400 text-sm">Directeur Financier, TechIndustrie</div>
+                <div className="font-bold text-lg">Marc Dubois</div>
+                <div className="text-slate-400">Directeur Financier, TechIndustrie</div>
               </div>
             </div>
           </motion.div>
 
           <motion.div 
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, x: 50, rotate: 2 }}
+            whileInView={{ opacity: 1, x: 0, rotate: 0 }}
             viewport={{ once: true }}
-            className="bg-slate-800/50 p-8 rounded-2xl border border-slate-700 backdrop-blur-sm"
+            transition={{ type: "spring", stiffness: 100, delay: 0.2 }}
+            whileHover={{ scale: 1.02 }}
+            className="bg-slate-800/80 p-8 rounded-3xl border border-slate-700 backdrop-blur-sm shadow-2xl relative"
           >
-            <div className="flex gap-1 mb-6">
+            <div className="absolute -top-4 -left-4 w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center text-white font-serif text-3xl font-bold shadow-lg">"</div>
+            <div className="flex gap-1 mb-6 mt-2">
               {[...Array(5)].map((_, i) => <Star key={i} className="w-5 h-5 fill-amber-400 text-amber-400" />)}
             </div>
             <p className="text-xl font-medium leading-relaxed mb-8">"Enfin un intégrateur qui comprend nos enjeux métiers avant de parler technique. La gestion de nos stocks est devenue un véritable atout compétitif."</p>
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-slate-700 rounded-full flex items-center justify-center font-bold text-lg">
+              <div className="w-14 h-14 bg-gradient-to-br from-slate-600 to-slate-700 rounded-full flex items-center justify-center font-bold text-xl shadow-inner border border-slate-500">
                 S
               </div>
               <div>
-                <div className="font-semibold">Sophie Martin</div>
-                <div className="text-slate-400 text-sm">Supply Chain Manager, LogisPro</div>
+                <div className="font-bold text-lg">Sophie Martin</div>
+                <div className="text-slate-400">Supply Chain Manager, LogisPro</div>
               </div>
             </div>
           </motion.div>
@@ -474,49 +533,66 @@ const Pricing = () => {
           <p className="text-lg text-slate-600">Pas de forfaits opaques ni de coûts cachés. Vous ne payez que pour le temps réellement passé sur votre projet.</p>
         </div>
 
-        <div className="max-w-2xl mx-auto bg-white rounded-3xl shadow-xl shadow-slate-200/50 overflow-hidden border border-slate-100">
-          <div className="p-8 md:p-12 text-center">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-orange-100 text-orange-600 mb-6">
-              <Clock className="w-8 h-8" />
-            </div>
-            <h3 className="text-2xl font-bold text-slate-900 mb-2">Tarification Horaire Unique</h3>
-            <p className="text-slate-500 mb-8">Simple, flexible et adaptée à vos besoins réels.</p>
+        <motion.div 
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="max-w-2xl mx-auto bg-white rounded-3xl shadow-2xl shadow-slate-200/50 overflow-hidden border border-slate-100"
+        >
+          <div className="p-8 md:p-12 text-center relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-orange-50 rounded-bl-full -z-10"></div>
+            <div className="absolute bottom-0 left-0 w-32 h-32 bg-indigo-50 rounded-tr-full -z-10"></div>
             
-            <div className="flex items-baseline justify-center gap-2 mb-8">
-              <span className="text-5xl font-extrabold text-slate-900">Sur devis</span>
-              <span className="text-lg text-slate-500 font-medium">/ heure</span>
+            <motion.div 
+              whileHover={{ rotate: 180 }}
+              transition={{ duration: 0.5 }}
+              className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-orange-100 text-orange-600 mb-6 shadow-inner"
+            >
+              <Clock className="w-10 h-10" />
+            </motion.div>
+            <h3 className="text-3xl font-black text-slate-900 mb-2">Tarification Horaire Unique</h3>
+            <p className="text-slate-500 mb-8 text-lg">Simple, flexible et adaptée à vos besoins réels.</p>
+            
+            <div className="flex items-baseline justify-center gap-2 mb-10">
+              <span className="text-6xl font-black text-slate-900 tracking-tight">Sur devis</span>
+              <span className="text-xl text-slate-500 font-bold">/ heure</span>
             </div>
 
-            <ul className="space-y-4 text-left max-w-md mx-auto mb-10">
-              <li className="flex items-center gap-3 text-slate-700">
-                <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
-                <span>Audit et analyse de vos processus</span>
-              </li>
-              <li className="flex items-center gap-3 text-slate-700">
-                <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
-                <span>Configuration et développement sur-mesure</span>
-              </li>
-              <li className="flex items-center gap-3 text-slate-700">
-                <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
-                <span>Formation de vos équipes</span>
-              </li>
-              <li className="flex items-center gap-3 text-slate-700">
-                <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
-                <span>Support et maintenance évolutive</span>
-              </li>
+            <ul className="space-y-5 text-left max-w-md mx-auto mb-10">
+              {[
+                "Audit et analyse de vos processus",
+                "Configuration et développement sur-mesure",
+                "Formation de vos équipes",
+                "Support et maintenance évolutive"
+              ].map((item, i) => (
+                <motion.li 
+                  key={i}
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.3 + (i * 0.1) }}
+                  className="flex items-center gap-4 text-slate-700 font-medium"
+                >
+                  <div className="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center shrink-0">
+                    <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+                  </div>
+                  <span>{item}</span>
+                </motion.li>
+              ))}
             </ul>
 
-            <a href="#estimation" className="w-full py-4 bg-slate-900 text-white rounded-xl font-semibold hover:bg-slate-800 transition-colors flex items-center justify-center gap-2">
+            <a href="#estimation" className="w-full py-5 bg-slate-900 text-white rounded-2xl font-bold text-lg hover:bg-orange-600 transition-colors flex items-center justify-center gap-2 group shadow-xl">
               Estimer mon projet
-              <ArrowRight className="w-5 h-5" />
+              <ArrowRight className="w-6 h-6 group-hover:translate-x-2 transition-transform" />
             </a>
           </div>
           <div className="bg-slate-50 p-6 text-center border-t border-slate-100">
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-slate-500 font-medium">
               Chaque intervention est détaillée dans un rapport de temps précis. Vous gardez le contrôle total de votre budget.
             </p>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

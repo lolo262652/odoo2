@@ -748,10 +748,10 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold text-slate-900 mb-4">Solutions</h4>
             <ul className="space-y-2 text-slate-500">
-              <li><a href="#" className="hover:text-orange-600">Ventes & CRM</a></li>
-              <li><a href="#" className="hover:text-orange-600">Finance</a></li>
-              <li><a href="#" className="hover:text-orange-600">Logistique</a></li>
-              <li><a href="#" className="hover:text-orange-600">Ressources Humaines</a></li>
+              <li><a href="#" className="hover:text-orange-600">Facturation</a></li>
+              <li><a href="#" className="hover:text-orange-600">Point de vente</a></li>
+              <li><a href="#" className="hover:text-orange-600">Fabrication</a></li>
+              <li><a href="#" className="hover:text-orange-600">Ecommerce</a></li>
             </ul>
           </div>
           <div>
@@ -759,7 +759,7 @@ const Footer = () => {
             <ul className="space-y-2 text-slate-500">
               <li>contact@odoointegration.com</li>
               <li>+33 1 23 45 67 89</li>
-              <li>Paris, France</li>
+              <li>135 route de la reine 92100</li>
             </ul>
           </div>
         </div>
